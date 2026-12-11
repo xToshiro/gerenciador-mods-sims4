@@ -7,3 +7,8 @@ config.json
 # Python
 __pycache__/
 *.pyc
+
+# Build do executavel
+build/
+dist/
+*.spec

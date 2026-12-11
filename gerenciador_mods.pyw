@@ -29,7 +29,14 @@ from tkinter import ttk, messagebox, filedialog
 
 APP_NAME = "Gerenciador de Mods - The Sims 4"
 APP_VERSION = "1.0"
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):
+    # Versao .exe (PyInstaller): recursos embutidos ficam em _MEIPASS e os dados do usuario em %APPDATA%
+    RES_DIR = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+    APP_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "GerenciadorModsSims4")
+    os.makedirs(APP_DIR, exist_ok=True)
+else:
+    APP_DIR = os.path.dirname(os.path.abspath(__file__))
+    RES_DIR = APP_DIR
 DATA_FILE = os.path.join(APP_DIR, "dados_mods.json")      # links, notas, verificacoes
 CACHE_FILE = os.path.join(APP_DIR, "cache_analise.json")  # cache da analise dos .package
 CONFIG_FILE = os.path.join(APP_DIR, "config.json")
@@ -737,7 +744,7 @@ class App(tk.Tk):
         self.geometry("1380x800")
         self.minsize(1000, 600)
         try:
-            self.iconbitmap(os.path.join(APP_DIR, "icone.ico"))
+            self.iconbitmap(os.path.join(RES_DIR, "icone.ico"))
         except Exception:
             pass
         self.config_data = load_json(CONFIG_FILE, {})

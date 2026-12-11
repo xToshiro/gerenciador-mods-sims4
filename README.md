@@ -24,12 +24,22 @@ Usa só a biblioteca padrão do Python (tkinter, zipfile, urllib…), então nã
 - **Aba "Erros do jogo":** lê os arquivos `lastException*.txt`, aponta os mods citados, isola esses mods e arquiva relatórios antigos.
 - **Exporta a lista** para CSV (abre no Excel) e **limpa o cache** do jogo (`localthumbcache.package`).
 
-## Requisitos
+## Download (sem precisar de Python)
+
+Baixe o **`GerenciadorModsSims4.exe`** na página de [Releases](../../releases/latest) e dê dois cliques. Não precisa instalar nada.
+
+> Na primeira vez, o Windows SmartScreen pode avisar que o app é de um "editor desconhecido", porque o executável não é assinado digitalmente. Clique em **Mais informações → Executar assim mesmo**.
+>
+> Na versão .exe, os dados do programa (links, notas, cache) ficam em `%APPDATA%\GerenciadorModsSims4`.
+
+## Rodando pelo código-fonte
+
+### Requisitos
 
 - Windows
 - Python 3.10 ou mais recente, com tkinter (já vem no instalador oficial do Python)
 
-## Como usar
+### Como usar
 
 ```powershell
 pythonw gerenciador_mods.pyw
@@ -37,7 +47,7 @@ pythonw gerenciador_mods.pyw
 
 O programa encontra sozinho a pasta `Documentos\Electronic Arts\The Sims 4`. Se não encontrar, escolha a pasta pelo botão **⚙ Pasta do jogo**.
 
-### Atalho na área de trabalho (opcional)
+#### Atalho na área de trabalho (opcional)
 
 ```powershell
 $app = (Get-Location).Path
