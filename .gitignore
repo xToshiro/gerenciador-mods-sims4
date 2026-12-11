@@ -1,0 +1,9 @@
+# Dados locais do usuário (nomes/caminhos dos mods, notas, configurações)
+cache_analise.json
+dados_mods.json
+config.json
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
